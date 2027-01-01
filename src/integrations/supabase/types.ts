@@ -25,6 +25,7 @@ export type Database = {
           status: string
           template_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -57,6 +58,7 @@ export type Database = {
           transactional_email_ttl_minutes: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auth_email_ttl_minutes?: number
           batch_size?: number
@@ -85,6 +87,7 @@ export type Database = {
           token: string
           used_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -123,6 +126,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           acquisition_software?: string | null
           corrector?: string | null
@@ -181,6 +185,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           country?: string | null
@@ -218,6 +223,7 @@ export type Database = {
           updated_at: string
           username: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -251,6 +257,7 @@ export type Database = {
           quantity: number
           target_seconds: number | null
         }
+        ComputedFields: never
         Insert: {
           acquired?: number
           bin?: number
@@ -320,6 +327,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           equipment_profile_id?: string | null
@@ -397,6 +405,7 @@ export type Database = {
           session_id: string | null
           star_count: number | null
         }
+        ComputedFields: never
         Insert: {
           acquisition_id?: string | null
           captured_at?: string | null
@@ -484,6 +493,7 @@ export type Database = {
           ra: string
           row_index: number | null
         }
+        ComputedFields: never
         Insert: {
           col_index?: number | null
           contribution_id?: string | null
@@ -544,6 +554,7 @@ export type Database = {
           started_at: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           contribution_id?: string | null
           created_at?: string
@@ -608,6 +619,7 @@ export type Database = {
           tracking_mode: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by: string
@@ -683,6 +695,7 @@ export type Database = {
           source: string
           sub_count: number
         }
+        ComputedFields: never
         Insert: {
           acquisition_id?: string | null
           bin?: number
@@ -748,6 +761,7 @@ export type Database = {
           metadata: Json | null
           reason: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -775,6 +789,7 @@ export type Database = {
           team_id: string
           token: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -813,6 +828,7 @@ export type Database = {
           team_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           joined_at?: string
@@ -847,6 +863,7 @@ export type Database = {
           owner_id: string
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -874,6 +891,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -899,12 +917,15 @@ export type Database = {
         Returns: boolean
       }
       can_edit_project: { Args: { _project_id: string }; Returns: boolean }
-      current_user_email: { Args: never; Returns: string }
+      current_user_email: { Args: Record<PropertyKey, never>; Returns: string }
       delete_email: {
         Args: { message_id: number; queue_name: string }
         Returns: boolean
       }
-      email_queue_dispatch: { Args: never; Returns: undefined }
+      email_queue_dispatch: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       enqueue_email: {
         Args: { payload: Json; queue_name: string }
         Returns: number
