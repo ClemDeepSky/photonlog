@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xri version="1.0">
+   <description><p>Photonlog — Scripts pour PixInsight par Clément Ver Eecke.</p></description>
+   <platform os="any" arch="noarch" version="1.9.6:1.9.6">
+      <package fileName="Photonlog-ContinuumLab-1.6.0.zip" sha1="b5c7000a78feefea9c5cfd8bda8d8956ecd5792f" type="script" releaseDate="20270101144623">
+         <title>Continuum Lab 1.6.0</title>
+         <description>
+            <p>Soustraction du continuum en Hα et OIII. Onze méthodes, masques, comparaison et analyse multiscalaire.</p>
+            <p>Cette version ajoute trois curseurs d’aperçu pour le signal faible, le lissage et les hautes lumières. Guide PDF inclus.</p>
+            <p>Script &gt; Clément Ver Eecke &gt; ContinuumLab</p>
+         </description>
+      </package>
+   </platform>
+</xri>

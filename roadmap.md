@@ -1,9 +1,9 @@
 # Photonlog V2 — feuille de route
 
 ## Intégration Continuum Lab 1.6.0
-- Bloquée : l’enregistrement refuse Guide-ContinuumLab-1.6.0.pdf (10 741 709 octets), au-delà de la limite par fichier de 10 Mio. L’intégration et le lien ont été retirés pour ne pas livrer de ressources incomplètes ; archive utilisateur conservée intacte.
-- Contrôles effectués sur l’intégration temporaire : build réussi, neuf fichiers identiques à l’archive et au résultat compilé, SHA-1/taille du ZIP conformes, HTTP 200 directs sans connexion ni redirection, /pixinsight/ via index.html sur le serveur du résultat compilé, lien d’accueil sur ordinateur et mobile.
-- En attente : décision du propriétaire sur un PDF plus léger ou un hébergement alternatif du PDF (nécessitant une modification autorisée des liens fournis). Aucune publication.
+- Blocage levé par la nouvelle archive Photonlog-PixInsight-web-1.6.0.zip : PDF de 7 739 522 octets et ZIP intérieur de 7 470 415 octets, SHA-1 b5c7000a78feefea9c5cfd8bda8d8956ecd5792f.
+- Neuf fichiers copiés à l’identique dans public/pixinsight, sans exécuter le contenu ni extraire le ZIP intérieur ; lien natif discret ajouté au pied de l’accueil.
+- Vérifié : build réussi, neuf fichiers identiques à la nouvelle archive et au résultat compilé, SHA-1/taille du ZIP et manifeste conformes, PDF de 25 pages, trois images présentes et liens relatifs valides. Sur le serveur local du résultat compilé : HTTP 200 directs sans connexion ni redirection avec octets exacts pour les neuf fichiers et /pixinsight/ via index.html ; lien public visible sur ordinateur et mobile. Comparateur conservé et vérifié statiquement, sans exécuter le contenu fourni. Déploiement et contrôle final de photonlog.app réservés au propriétaire.
 
 ## Fait
 - Récapitulatif rédigé : bloc « Résumé du projet » sur la page Frames, en petit corps de texte, sans bouton de copie ni phrase explicative ; objectifs en gras, avancement en italique, détail par filtre en liste à puces, sans gras sur filtres, durées ni FWHM ; en équipe le périmètre suit le sélecteur de participant ; retiré de la fiche projet, conservé sur l’espace de travail V2 qui n’a pas de page Frames ; calculs vérifiés par tests et à l’écran.

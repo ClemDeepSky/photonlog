@@ -248,6 +248,7 @@ const Landing = () => {
           <span>Photonlog — suivi d’acquisitions astrophoto</span>
           <div className="flex flex-wrap gap-5">
           <Link to="/guide" className="hover:text-foreground">Guide d’utilisation</Link>
+          <a href="/pixinsight/continuum-lab.html" className="hover:text-foreground">Continuum Lab</a>
           <Link to="/confidentialite" className="hover:text-foreground">
             Confidentialité &amp; cookies
           </Link>

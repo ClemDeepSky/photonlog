@@ -1,4 +1,5 @@
 # Architecture rules
+- Keep supplied PixInsight release files unchanged in public/pixinsight and use native navigation to their standalone HTML, so relative resources and repository downloads bypass the app router.
 - Keep the public landing page concise and link its topics to anchored chapters on the separate public /guide documentation page, so marketing and task instructions do not duplicate each other.
 - Frames progression and quality share paginated, user-scoped indexed frames; unmatched files resolve only within their contribution's plan, whose own panel count governs mosaic matching, so simple members remain independent of other members' mosaics.
 - Frames groups Team acquisition lines by contribution and pane ID, labels common plans separately, and resolves a member's unassigned single-panel lines to their sole pane for display only, so distinct plans never appear as anonymous duplicate panels.

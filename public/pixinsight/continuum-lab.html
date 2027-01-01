@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Continuum Lab pour PixInsight · Photonlog</title>
+<meta name="description" content="Retirez le continuum de vos images Hα et OIII dans PixInsight. Explorez onze méthodes, comparez le signal retiré et installez Continuum Lab depuis Photonlog.">
+<meta name="theme-color" content="#090e16">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f3f5f8;--bg:#090e16;--muted:#a9b5c6;--jade:#83e5d4;--line:#263341}
+body{margin:0;background:radial-gradient(ellipse at 82% 7%,#182c3990,transparent 46%),var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+main,header,footer{max-width:1220px;margin:auto;padding-inline:5%}header,footer,nav,.brand,.links,.bar,.url{display:flex;align-items:center;gap:22px}
+header,footer,.bar{justify-content:space-between}header{height:83px}nav{font-size:.92rem;color:#c0ccda}a{color:inherit;text-underline-offset:4px}nav a,.brand,.primary{text-decoration:none}a:hover{color:var(--jade)}
+.brand{font-size:23px;font-weight:650;gap:10px;letter-spacing:-.8px}.brand svg{color:var(--jade)}
+.hero{display:grid;grid-template-columns:45fr 55fr;align-items:center;gap:5%;padding:65px 0 74px;border-top:1px solid var(--line)}
+.eyebrow,.num,figcaption,.meta,code{font:13px/1.5 Consolas,monospace}
+.eyebrow,.num{text-transform:uppercase;letter-spacing:1.55px;color:var(--jade)}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(50px,5.6vw,78px);font-weight:550;letter-spacing:-.065em;line-height:1.03;margin:22px 0}
+h1 span{color:var(--jade)}.lead{font-size:clamp(17px,1.35vw,21px);line-height:1.55;color:#c7d2df;max-width:450px}
+.links{margin:30px 0 17px;flex-wrap:wrap;font-size:15px;gap:17px}
+.primary,button{display:inline-flex;align-items:center;justify-content:center;gap:15px;padding:13px 19px;font:600 15px/1.45 "Segoe UI",system-ui,sans-serif;background:var(--jade);color:#082122;border:0;border-radius:8px;cursor:pointer}
+.primary:hover,button:hover{background:#a9f7e8;color:#081d20}.meta,figcaption,.sub,footer{color:var(--muted)}
+.compare{position:relative;overflow:hidden;border-radius:14px;aspect-ratio:1800/1270;box-shadow:0 10px 40px #0005;background:#050609;--cut:50%}
+.compare img,.compare input{position:absolute;width:100%;height:100%;inset:0;margin:0;object-fit:cover}
+.before{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.tag{position:absolute;top:15px;padding:5px 10px;background:#060c17da;font-size:13px;border-radius:5px}
+.l{left:15px}.r{right:15px}.divider{position:absolute;top:0;bottom:0;left:var(--cut);width:2px;background:var(--jade);transform:translateX(-1px)}
+.divider b{position:absolute;top:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--jade);color:#092025;font:22px Arial;box-shadow:0 2px 11px #0007}
+.compare input{opacity:0;cursor:ew-resize;touch-action:pan-y}.compare:focus-within{outline:2px solid white;outline-offset:4px}
+figcaption{margin-top:11px;font-size:12px}
+section:not(.hero),footer{border-top:1px solid var(--line);padding-block:52px}
+h2{font-size:clamp(28px,3.3vw,41px);font-weight:550;letter-spacing:-.045em;line-height:1.15;margin:12px 0 20px}
+h3{font-size:19px;line-height:1.3;margin:10px 0 8px;font-weight:600;letter-spacing:-.4px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:30px}
+.grid p,details p{font-size:15px;color:var(--muted)}.num{color:var(--jade)}
+.url{border:1px solid #334956;border-radius:10px;justify-content:space-between;background:#101b27;padding:10px 10px 10px 20px;gap:10px}
+code{font-size:clamp(13px,1.6vw,18px);overflow-wrap:anywhere;user-select:all}.url button{flex:none;padding:10px 14px}
+#state{font-size:14px;color:#edc18a;margin:13px 0}#state.ok{color:var(--jade)}details{border-top:1px solid var(--line);margin-top:26px;padding-top:18px}summary{cursor:pointer;color:var(--jade)}details p{max-width:800px;margin:12px 0}
+.show{display:grid;grid-template-columns:1.15fr 1fr;gap:6%;align-items:center}.show img{width:100%;display:block;border-radius:8px}.show a{color:var(--jade)}footer{font-size:14px;flex-wrap:wrap}
+@media(max-width:900px){.hero,.show{grid-template-columns:1fr;gap:35px}.hero{padding-block:40px}.lead{max-width:650px}.grid{grid-template-columns:1fr;gap:20px}.show figure{order:2}.grid article{max-width:650px}section:not(.hero){padding-block:35px}}
+@media(max-width:570px){header{height:68px}.brand{font-size:20px}nav{font-size:14px;gap:14px}nav a:first-child{display:none}.links{gap:15px;font-size:14px}.primary{padding:12px 14px;font-size:14px}.url{align-items:stretch;flex-direction:column;padding:13px}.url code{font-size:14px}.eyebrow{font-size:11px}.tag{font-size:11px}.divider b{width:34px;height:34px}footer{gap:9px}h1{font-size:clamp(43px,12vw,62px)}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="https://photonlog.app/"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor"><circle cx="16" cy="16" r="11"/><ellipse cx="16" cy="16" rx="17" ry="5" transform="rotate(-38 16 16)"/><circle cx="16" cy="16" r="2" fill="currentColor"/><circle cx="25" cy="6" r="2.4" fill="currentColor"/></svg>Photonlog</a><nav><a href="#apercu">Aperçu</a><a href="#installation">Installation</a><a href="Guide-ContinuumLab-1.6.0.pdf">Guide PDF</a></nav></header>
+<main>
+<section class="hero">
+<div><div class="eyebrow">Script pour PixInsight 1.9.6</div>
+<h1>Continuum <span>Lab</span></h1>
+<p class="lead">Isolez les émissions Hα et OIII de vos images. Comparez onze méthodes de soustraction du continuum et vérifiez précisément ce que vous retirez.</p>
+<div class="links"><a class="primary" href="#installation">Installer le script <span aria-hidden="true">↓</span></a><a href="Guide-ContinuumLab-1.6.0.pdf">Guide illustré ↗</a></div>
+<p class="meta">Version 1.6.0 &nbsp;·&nbsp; Clément Ver Eecke</p></div>
+<figure><div class="compare" id="compare"><img src="m31-retrait.png" alt="M31 après retrait du continuum"><img src="m31-ha.png" alt="M31 en Hα avant retrait" class="before">
+<span class="tag l">Hα initial</span><span class="tag r">Après retrait</span><span class="divider"><b aria-hidden="true">↔</b></span>
+<input id="split" type="range" min="0" max="100" value="50" aria-label="Part de l’image Hα initiale" aria-describedby="hint"></div>
+<figcaption id="hint">M31 · Faites glisser le séparateur. Chaque côté utilise son propre contraste.</figcaption></figure>
+</section>
+<section id="installation"><div class="eyebrow">Dépôt de mises à jour</div><h2>Installer dans PixInsight</h2>
+<div class="url"><code id="address">https://photonlog.app/pixinsight/</code><button id="copy" type="button">Copier l’adresse</button></div>
+<p id="state" role="status">Dépôt non signé. Selon vos préférences, PixInsight peut avertir ou refuser le téléchargement.</p>
+<div class="grid">
+<article><div class="num">01</div><h3>Ajouter le dépôt</h3><p>Dans <b>Resources → Updates → Manage Repositories</b>, cliquez sur <b>Add</b>. Collez l’adresse ci-dessus et validez.</p></article>
+<article><div class="num">02</div><h3>Installer la mise à jour</h3><p>Ouvrez <b>Resources → Updates → Check for Updates</b>. Vérifiez la provenance du paquet Continuum Lab, sélectionnez-le et suivez les indications de PixInsight.</p></article>
+<article><div class="num">03</div><h3>Lancer Continuum Lab</h3><p>Après redémarrage, ouvrez <b>Script → Clément Ver Eecke → ContinuumLab</b>. Pour un premier essai, choisissez deux images linéaires Hα et R alignées.</p></article>
+</div>
+<details><summary>Installation manuelle et vérification du fichier</summary>
+<p><a href="Photonlog-ContinuumLab-1.6.0.zip" download>Télécharger le paquet ZIP avec le guide</a>. Extrayez l’archive. Dans <b>Script → Execute Script File…</b>, ouvrez <b>src/scripts/ContinuumLab/ContinuumLab.js</b>. Gardez le PDF à côté du script.</p>
+<p>Ce paquet n’est pas signé. Conservez vos réglages de sécurité et vérifiez la provenance du fichier avant de l’exécuter.</p>
+<p>Empreinte SHA-256 du ZIP<br><code style="font-size:13px">542d052f87852765f99f8b08e25168014d98458f0a6757f7bebc778c4f73d139</code></p></details>
+</section>
+<section id="apercu" class="show">
+<figure><a href="apercu.png"><img alt="Les trois réglages de l’aperçu dans Continuum Lab 1.6.0" src="apercu.png" width="1102" height="682" style="height:auto" loading="lazy"></a><figcaption>M31 · Onglet Réglages · Cliquez pour agrandir.</figcaption></figure>
+<div><div class="eyebrow">Nouveautés de la version 1.6.0</div><h2>Les bras et le noyau dans le même aperçu</h2>
+<p class="sub">Sur M31, essayez <b>Signal faible à 130 %</b>, <b>Lissage à 35 %</b> et <b>Atténuer les pics à 65 %</b>. Décochez Équilibre pour retrouver le rendu initial. Ces réglages préservent les valeurs linéaires des vues créées.</p>
+<p style="margin-top:18px"><a href="Guide-ContinuumLab-1.6.0.pdf#page=25">Voir la comparaison page 25 ↗</a></p></div></section>
+</main><footer><span>Continuum Lab · Clément Ver Eecke</span><a href="https://photonlog.app/">Retour à Photonlog</a></footer>
+<script>
+const $=id=>document.getElementById(id), split=$('split'),button=$('copy'),state=$('state');
+split.oninput=()=>$('compare').style.setProperty('--cut',split.value+'%');
+const address=$('address').textContent;
+button.onclick=async()=>{try{await navigator.clipboard.writeText(address);button.textContent='Adresse copiée';}catch{let r=document.createRange();r.selectNodeContents($('address'));let s=getSelection();s.removeAllRanges();s.addRange(r);button.textContent='Copiez la sélection';}setTimeout(()=>button.textContent='Copier l’adresse',2600)};
+if(location.origin!=='https://photonlog.app'){state.textContent='Aperçu local · Adresse prévue pour la publication. Le dépôt est non signé.'}
+else fetch('updates.xri',{cache:'no-store',redirect:'error'}).then(async r=>{const x=new DOMParser().parseFromString(await r.text(),'application/xml');if(!r.ok||!x.querySelector('xri > platform > package[fileName="Photonlog-ContinuumLab-1.6.0.zip"]'))throw Error()}).catch(()=>{state.textContent='Le dépôt ne répond pas correctement. Réessayez plus tard.';button.disabled=true});
+</script></body></html>
