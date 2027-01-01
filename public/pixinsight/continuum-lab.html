@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Continuum Lab pour PixInsight · Photonlog</title>
-<meta name="description" content="Retirez le continuum de vos images Hα et OIII dans PixInsight. Explorez onze méthodes, comparez le signal retiré et installez Continuum Lab depuis Photonlog.">
+<title>Continuum Lab 1.6.1 pour PixInsight · Photonlog</title>
+<meta name="description" content="Retirez le continuum de vos images Hα et OIII dans PixInsight. Comparez onze méthodes et observez le résultat en direct pendant vos réglages.">
 <meta name="theme-color" content="#090e16">
 <style>
 *{box-sizing:border-box}
@@ -50,7 +50,7 @@ code{font-size:clamp(13px,1.6vw,18px);overflow-wrap:anywhere;user-select:all}.ur
 <h1>Continuum <span>Lab</span></h1>
 <p class="lead">Isolez les émissions Hα et OIII de vos images. Comparez onze méthodes de soustraction du continuum et vérifiez précisément ce que vous retirez.</p>
 <div class="links"><a class="primary" href="#installation">Installer le script <span aria-hidden="true">↓</span></a><a href="Guide-ContinuumLab-1.6.0.pdf">Guide illustré ↗</a></div>
-<p class="meta">Version 1.6.0 &nbsp;·&nbsp; Clément Ver Eecke</p></div>
+<p class="meta">Version 1.6.1 &nbsp;·&nbsp; <a href="#apercu">Aperçu en direct</a> &nbsp;·&nbsp; Clément Ver Eecke</p></div>
 <figure><div class="compare" id="compare"><img src="m31-retrait.png" alt="M31 après retrait du continuum"><img src="m31-ha.png" alt="M31 en Hα avant retrait" class="before">
 <span class="tag l">Hα initial</span><span class="tag r">Après retrait</span><span class="divider"><b aria-hidden="true">↔</b></span>
 <input id="split" type="range" min="0" max="100" value="50" aria-label="Part de l’image Hα initiale" aria-describedby="hint"></div>
@@ -59,21 +59,23 @@ code{font-size:clamp(13px,1.6vw,18px);overflow-wrap:anywhere;user-select:all}.ur
 <section id="installation"><div class="eyebrow">Dépôt de mises à jour</div><h2>Installer dans PixInsight</h2>
 <div class="url"><code id="address">https://photonlog.app/pixinsight/</code><button id="copy" type="button">Copier l’adresse</button></div>
 <p id="state" role="status">Dépôt non signé. Selon vos préférences, PixInsight peut avertir ou refuser le téléchargement.</p>
+<p class="sub">Dépôt déjà ajouté ? Passez directement à l’étape 2 pour installer la version 1.6.1.</p>
 <div class="grid">
 <article><div class="num">01</div><h3>Ajouter le dépôt</h3><p>Dans <b>Resources → Updates → Manage Repositories</b>, cliquez sur <b>Add</b>. Collez l’adresse ci-dessus et validez.</p></article>
 <article><div class="num">02</div><h3>Installer la mise à jour</h3><p>Ouvrez <b>Resources → Updates → Check for Updates</b>. Vérifiez la provenance du paquet Continuum Lab, sélectionnez-le et suivez les indications de PixInsight.</p></article>
 <article><div class="num">03</div><h3>Lancer Continuum Lab</h3><p>Après redémarrage, ouvrez <b>Script → Clément Ver Eecke → ContinuumLab</b>. Pour un premier essai, choisissez deux images linéaires Hα et R alignées.</p></article>
 </div>
 <details><summary>Installation manuelle et vérification du fichier</summary>
-<p><a href="Photonlog-ContinuumLab-1.6.0.zip" download>Télécharger le paquet ZIP avec le guide</a>. Extrayez l’archive. Dans <b>Script → Execute Script File…</b>, ouvrez <b>src/scripts/ContinuumLab/ContinuumLab.js</b>. Gardez le PDF à côté du script.</p>
+<p><a href="Photonlog-ContinuumLab-1.6.1.zip" download>Télécharger Continuum Lab 1.6.1 et le guide (ZIP)</a>. Extrayez l’archive. Dans <b>Script → Execute Script File…</b>, ouvrez <b>src/scripts/ContinuumLab/ContinuumLab.js</b>. Gardez le PDF à côté du script.</p>
 <p>Ce paquet n’est pas signé. Conservez vos réglages de sécurité et vérifiez la provenance du fichier avant de l’exécuter.</p>
-<p>Empreinte SHA-256 du ZIP<br><code style="font-size:13px">542d052f87852765f99f8b08e25168014d98458f0a6757f7bebc778c4f73d139</code></p></details>
+<p>Empreinte SHA-256 du ZIP<br><code style="font-size:13px">b39a2c5eb1ffa8567efafcabc584b98faff404ad64d92b379e89ed863688d2d8</code></p></details>
 </section>
 <section id="apercu" class="show">
-<figure><a href="apercu.png"><img alt="Les trois réglages de l’aperçu dans Continuum Lab 1.6.0" src="apercu.png" width="1102" height="682" style="height:auto" loading="lazy"></a><figcaption>M31 · Onglet Réglages · Cliquez pour agrandir.</figcaption></figure>
-<div><div class="eyebrow">Nouveautés de la version 1.6.0</div><h2>Les bras et le noyau dans le même aperçu</h2>
-<p class="sub">Sur M31, essayez <b>Signal faible à 130 %</b>, <b>Lissage à 35 %</b> et <b>Atténuer les pics à 65 %</b>. Décochez Équilibre pour retrouver le rendu initial. Ces réglages préservent les valeurs linéaires des vues créées.</p>
-<p style="margin-top:18px"><a href="Guide-ContinuumLab-1.6.0.pdf#page=25">Voir la comparaison page 25 ↗</a></p></div></section>
+<figure><a href="apercu.png?v=161"><img alt="Continuum Lab 1.6.1 sur M31 avec le curseur K fin et la case Aperçu en direct cochée" src="apercu.png?v=161" width="1159" height="682" style="height:auto" loading="lazy"></a><figcaption>M31 · Réglage de K fin dans PixInsight · Cliquez pour agrandir.</figcaption></figure>
+<div><div class="eyebrow">Nouveauté de la version 1.6.1</div><h2>Un aperçu en direct</h2>
+<p class="sub">Déplacez <b>K fin</b> et observez le résultat pendant le réglage. Essayez aussi les curseurs des masques, du boost ou des échelles de détail.</p>
+<p style="margin-top:16px"><b>Aperçu en direct</b> est coché par défaut, à gauche de <b>Recalculer</b>. Pour les calculs les plus lourds, décochez la case. Le résultat s’actualise alors après une pause de 280 ms.</p>
+<p style="margin-top:16px">Le bouton <b>STF auto</b> ajuste le contraste de l’aperçu. Il s’appelle <b>Auto</b> dans le <a href="Guide-ContinuumLab-1.6.0.pdf">guide illustré 1.6.0</a> inclus dans le paquet.</p></div></section>
 </main><footer><span>Continuum Lab · Clément Ver Eecke</span><a href="https://photonlog.app/">Retour à Photonlog</a></footer>
 <script>
 const $=id=>document.getElementById(id), split=$('split'),button=$('copy'),state=$('state');
@@ -81,5 +83,5 @@ split.oninput=()=>$('compare').style.setProperty('--cut',split.value+'%');
 const address=$('address').textContent;
 button.onclick=async()=>{try{await navigator.clipboard.writeText(address);button.textContent='Adresse copiée';}catch{let r=document.createRange();r.selectNodeContents($('address'));let s=getSelection();s.removeAllRanges();s.addRange(r);button.textContent='Copiez la sélection';}setTimeout(()=>button.textContent='Copier l’adresse',2600)};
 if(location.origin!=='https://photonlog.app'){state.textContent='Aperçu local · Adresse prévue pour la publication. Le dépôt est non signé.'}
-else fetch('updates.xri',{cache:'no-store',redirect:'error'}).then(async r=>{const x=new DOMParser().parseFromString(await r.text(),'application/xml');if(!r.ok||!x.querySelector('xri > platform > package[fileName="Photonlog-ContinuumLab-1.6.0.zip"]'))throw Error()}).catch(()=>{state.textContent='Le dépôt ne répond pas correctement. Réessayez plus tard.';button.disabled=true});
+else fetch('updates.xri',{cache:'no-store',redirect:'error'}).then(async r=>{const x=new DOMParser().parseFromString(await r.text(),'application/xml');if(!r.ok||!x.querySelector('xri > platform > package[fileName="Photonlog-ContinuumLab-1.6.1.zip"]'))throw Error()}).catch(()=>{state.textContent='Le dépôt ne répond pas correctement. Réessayez plus tard.';button.disabled=true});
 </script></body></html>
